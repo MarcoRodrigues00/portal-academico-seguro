@@ -23,6 +23,17 @@ I hardened and monitored it as a **blue team**, and in a **10-team red-team roun
 
 The project is documented in three phases below.
 
+![Network topology: pfSense edge, segmented DMZ / APP / DATA](docs/screenshots/01-topology.png)
+
+### What this demonstrates
+
+| Area | Evidence in this repo |
+|---|---|
+| **Secure coding** | Helmet, locked-down CORS (Cross-Origin Resource Sharing), Zod validation, Keycloak SSO (Single Sign-On) with JWT (JSON Web Token) validated against JWKS (JSON Web Key Set), RBAC (Role-Based Access Control) |
+| **Defense in depth** | pfSense segmentation, Nginx + ModSecurity WAF (Web Application Firewall) with the OWASP CRS (Core Rule Set), hardening |
+| **Monitoring / SOC (Security Operations Center)** | **Wazuh SIEM (Security Information and Event Management)**, Prometheus and Grafana |
+| **Offensive validation** | live 10-team pentest round, defended under attack, with hashed evidence |
+
 ---
 
 ## Phase 1 — Secure development
@@ -143,9 +154,6 @@ docker compose -f docker-compose.app.yml ps
 
 ## 📸 Screenshots
 
-**Network topology — pfSense edge, segmented DMZ / APP / DATA**
-![Network topology](docs/screenshots/01-topology.png)
-
 **Login with MFA — Keycloak SSO + TOTP**
 ![Login with MFA](docs/screenshots/02-login-mfa.png)
 
@@ -157,3 +165,7 @@ docker compose -f docker-compose.app.yml ps
 
 **Application — public courses view**
 ![Public courses](docs/screenshots/05-cursos-publicos.png)
+
+---
+
+Built by **Marco Rodrigues** · [github.com/MarcoRodrigues00](https://github.com/MarcoRodrigues00) · CompTIA Security+ · [MIT License](LICENSE)
